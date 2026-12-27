@@ -1,0 +1,29 @@
+{
+  "name": "@wishwish/backend",
+  "private": true,
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@nestjs/common": "^11",
+    "@nestjs/core": "^11",
+    "@nestjs/platform-express": "^11",
+    "@prisma/client": "^6.19.3",
+    "@tma.js/init-data-node": "^2",
+    "compression": "^1.8.2",
+    "grammy": "^1",
+    "nodemailer": "^11.4.1",
+    "reflect-metadata": "^0.2",
+    "rxjs": "^7",
+    "zod": "^4.6.7",
+    "@wishwish/contracts": "*"
+  },
+  "devDependencies": {
+    "@types/node": "^24",
+    "typescript": "^5.9",
+    "@types/compression": "^1.8.1",
+    "@types/nodemailer": "^8.0.2",
+    "prisma": "^6.19.3"
+  }
+}

@@ -1,0 +1,47 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id          String    @id @default(uuid()) @db.Uuid
+  email       String?   @unique
+  telegramId  String?   @unique
+  telegramName String?
+  username    String?
+  photoUrl    String?
+  displayName String?   @db.VarChar(60)
+  bio         String    @default("") @db.VarChar(300)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  sessions    Session[]
+}
+
+model Session {
+  digest    String   @id
+  userId    String   @db.Uuid
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model Challenge {
+  key       String   @id
+  digest    String   @unique
+  payload   Json
+  attempts  Int      @default(0)
+  expiresAt DateTime
+  @@index([expiresAt])
+}
+
+model Limit {
+  key       String   @id
+  count     Int      @default(1)
+  expiresAt DateTime
+  @@index([expiresAt])
+}

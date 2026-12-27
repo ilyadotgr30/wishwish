@@ -1,0 +1,29 @@
+{
+  "name": "wishwish",
+  "private": true,
+  "workspaces": [
+    "backend",
+    "frontend",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "start": "node --env-file-if-exists=.env backend/dist/main.js",
+    "dev": "npm run build && npm start",
+    "db:generate": "prisma generate --schema backend/prisma/schema.prisma",
+    "db:migrate": "prisma migrate deploy --schema backend/prisma/schema.prisma",
+    "db:up": "docker compose up -d --wait && npm run db:generate && npm run db:migrate",
+    "postinstall": "npm run db:generate",
+    "dev:telegram": "npm run build && WISH_DEV_TUNNEL=1 npm start",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "check": "npm run lint && npm run typecheck"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.12"
+  }
+}
