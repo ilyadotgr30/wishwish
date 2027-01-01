@@ -11,6 +11,7 @@ import { TelegramService } from './telegram/telegram.service';
 async function bootstrap() {
   const app = await NestFactory.create<NestExpressApplication>(AppModule);
   const { PORT, HOST } = app.get<Environment>(ENV);
+  app.useBodyParser('json', { limit: '512kb' });
   app.use('/assets', compression());
   app.useStaticAssets(resolve(__dirname, '../../frontend/dist'));
   await app.listen(PORT, HOST);

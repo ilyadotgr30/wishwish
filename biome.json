@@ -7,7 +7,9 @@
       "*.json",
       "frontend/*.json",
       "backend/*.json",
-      "!package-lock.json"
+      "!package-lock.json",
+      "scripts/**",
+      "frontend/vite.config.ts"
     ]
   },
   "formatter": { "indentStyle": "space", "indentWidth": 2, "lineWidth": 100 },
@@ -20,5 +22,6 @@
       "includes": ["backend/src/**"],
       "linter": { "rules": { "style": { "useImportType": "off" } } }
     }
-  ]
+  ],
+  "css": { "parser": { "tailwindDirectives": true } }
 }

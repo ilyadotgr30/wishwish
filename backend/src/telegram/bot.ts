@@ -1,10 +1,12 @@
 import { Bot, type Context } from 'grammy';
 import type { CodesService } from '../auth/codes.service';
+import { registerIdeas, sendStart } from './start';
 import { startTunnel } from './tunnel';
 
 export async function launchBot(
   token: string,
   codes: CodesService,
+  hasLists: (id: string) => Promise<boolean>,
   url?: string,
   tunnelPort?: number,
 ) {
@@ -37,8 +39,9 @@ export async function launchBot(
   }
   bot.command('login', (ctx) => sendCode(ctx, false));
   bot.command('link', (ctx) => sendCode(ctx, true));
+  registerIdeas(bot, () => url, hasLists);
   bot.command('start', async (ctx) => {
-    if (ctx.chat.type !== 'private') return;
+    if (ctx.chat.type !== 'private' || !ctx.from) return;
     if (ctx.match === 'login' || ctx.match === 'link') return sendCode(ctx, ctx.match === 'link');
     if (!url) {
       if (tunnelPort) {
@@ -50,9 +53,8 @@ export async function launchBot(
       );
       return;
     }
-    await ctx.reply('Открой wishwish, чтобы увидеть свой профиль Telegram.', {
-      reply_markup: { inline_keyboard: [[button(url)]] },
-    });
+    const friend = /^invite_(WW-[A-F0-9]{12})$/.exec(ctx.match)?.[1];
+    await sendStart(ctx, url, friend ? false : await hasLists(String(ctx.from.id)), friend);
   });
   bot.catch(() => console.error('Ошибка обработки сообщения Telegram'));
   if (url) {

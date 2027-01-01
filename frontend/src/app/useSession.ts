@@ -1,36 +1,31 @@
 import type { Profile, ProfileEdit } from '@wishwish/contracts';
 import { useCallback, useEffect, useState } from 'react';
-import { loginWithTelegram, logout } from '../auth/api';
-import { getProfile, saveProfile } from '../profile/api';
-import { ApiError } from '../shared/api';
-import { mini, telegram } from '../shared/telegram';
+import { loginWithTelegram, logout } from '../modules/auth/api';
+import { getProfile, saveProfile } from '../modules/profile/api';
+import { ApiError } from '../shared/lib/api';
+import { mini, telegram } from '../shared/lib/telegram';
 
 export function useSession() {
   const [user, setUser] = useState<Profile>();
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState('');
+  const [error, setError] = useState<'error.expired' | 'error.fields' | 'error.request'>();
 
   const expire = useCallback(() => {
     setUser(undefined);
-    setError('Сессия истекла. Открой приложение заново.');
+    setError('error.expired');
   }, []);
 
   const run = useCallback(
     async (task: () => Promise<void>) => {
       setBusy(true);
-      setError('');
+      setError(undefined);
       try {
         await task();
       } catch (error) {
         const status = error instanceof ApiError ? error.status : 0;
         if (status === 401) expire();
-        else
-          setError(
-            status === 400
-              ? 'Проверь введённые данные.'
-              : 'Не удалось выполнить запрос. Попробуй ещё раз.',
-          );
+        else setError(status === 400 ? 'error.fields' : 'error.request');
       } finally {
         setBusy(false);
       }
@@ -73,6 +68,6 @@ export function useSession() {
     expire,
     save,
     signOut,
-    clearError: () => setError(''),
+    clearError: () => setError(undefined),
   };
 }

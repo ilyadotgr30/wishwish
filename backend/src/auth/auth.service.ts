@@ -4,7 +4,7 @@ import { ENV } from '../config/config.module';
 import type { Environment } from '../config/environment';
 import { SessionsService } from '../sessions/sessions.service';
 import type { Identity } from '../users/identity';
-import { profile, UsersService } from '../users/users.service';
+import { UsersService } from '../users/users.service';
 import { CodesService } from './codes.service';
 import { LimitsService } from './limits.service';
 import { telegramProfile } from './telegram-profile';
@@ -21,7 +21,7 @@ export class AuthService {
 
   async login(identity: Identity, previous?: string): Promise<NativeSession> {
     const { user, token } = await this.sessions.login(identity, previous);
-    return { token, user: profile(user) };
+    return { token, user: await this.users.profile(user) };
   }
 
   telegramIdentity(initData: string): Identity {

@@ -11,6 +11,6 @@ import { LimitsService } from './limits.service';
   imports: [DatabaseModule, SessionsModule, UsersModule],
   controllers: [AuthController],
   providers: [AuthService, CodesService, LimitsService],
-  exports: [CodesService],
+  exports: [CodesService, LimitsService],
 })
 export class AuthModule {}

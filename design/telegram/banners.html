@@ -1,0 +1,65 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><title>WishWish · Telegram</title>
+<style>
+@import url('../../node_modules/@fontsource-variable/onest/index.css');
+@import url('../../node_modules/@fontsource-variable/caveat/index.css');
+*{box-sizing:border-box}
+body{margin:0;color:#101d3d;background:#ddd;font:500 16px 'Onest Variable',sans-serif}
+section{width:640px;height:360px;position:relative;overflow:hidden;isolation:isolate;margin:0 auto 20px}
+section>*{position:absolute}
+.brand{font-weight:950;letter-spacing:-.059em;line-height:1;font-size:30px}
+.brand img{position:absolute;width:1em;top:-.19em;right:-.78em;transform:rotate(22deg)}
+.pen{font:700 35px 'Caveat Variable',cursive;line-height:1;transform:rotate(-5deg)}
+.grid{background-color:#dbe9ff;background-image:linear-gradient(#abc4ed88 1px,transparent 1px),linear-gradient(90deg,#abc4ed88 1px,transparent 1px);background-size:22px 22px}
+.sticker{filter:drop-shadow(0 4px 1px #101d3d20)}
+h1{font-size:57px;line-height:1;letter-spacing:-.046em;font-weight:900;margin:0}
+svg{overflow:visible}
+#one{background:#fff9ed}
+#one .brand{font-size:102px;top:111px;left:84px}
+#one .pen{left:149px;top:220px;color:#dc302b;transform:rotate(-3deg)}
+#two .brand,#three .brand{top:29px;left:37px}
+#two h1{left:37px;top:112px}
+#two h1 span{display:inline-block;background:linear-gradient(transparent 62%,#ffe47a 62% 96%,transparent 96%);padding-right:7px}
+.paper{width:211px;height:233px;background:#fff;padding:10px;box-shadow:0 6px 6px #101d3d24;left:385px;top:65px;transform:rotate(9deg)}
+.paper:before{content:'';position:absolute;top:-9px;left:67px;width:82px;height:28px;transform:rotate(-14deg);background:#ffea93ed}
+.paper div{background:#ffdadb;height:186px;display:grid;place-items:center}
+.paper img{width:239px;margin-left:-23px;transform:rotate(-9deg)}
+#three{background:#101d3d;color:#fff9ed}
+#three h1{top:104px;left:35px;font-size:50px}
+#three h1 em{font:700 62px 'Caveat Variable';color:#ffe36c;display:inline-block;transform:rotate(-5deg);line-height:1.04;letter-spacing:-.035em}
+</style>
+<svg style="position:absolute;width:0;height:0"><defs>
+<path id="glint" d="M25 0Q28 22 50 25Q28 28 25 50Q22 28 0 25Q22 22 25 0Z"/>
+<path id="heart" d="M49 85C25 69-5 45 4 21Q18-13 49 12Q76-13 94 18C110 45 71 72 49 85Z"/>
+<g id="phones" stroke-linecap="round" stroke-linejoin="round"><path d="M12 72V52a42 42 0 0 1 84 0V72" fill="none" stroke="#101d3d" stroke-width="14"/><g stroke="#101d3d" stroke-width="5" fill="#bad6ff"><rect x="1" y="49" width="31" height="48" rx="12"/><rect x="75" y="49" width="31" height="48" rx="12"/></g><path d="M22 58v29m63-29v29" stroke="#101d3d" stroke-width="5"/></g>
+<g id="cam" stroke="#101d3d" stroke-width="5" stroke-linejoin="round"><path d="M9 17H31L39 4H73L80 17H103Q112 17 112 26V80Q112 89 103 89H9Q0 89 0 80V26Q0 17 9 17Z" fill="#ffe36c"/><circle cx="56" cy="52" r="26" fill="#fff9ed"/><circle cx="56" cy="52" r="16" fill="#101d3d"/><circle cx="50" cy="47" r="5" fill="#fff" stroke="none"/><path d="M88 30H98" stroke-linecap="round"/></g>
+</defs></svg>
+<section id="one">
+<svg class="sticker" width="640" height="360">
+<use href="#phones" transform="translate(16 19) rotate(-23 50 50) scale(.83)"/>
+<use href="#cam" transform="translate(509 252) rotate(14 55 42) scale(.95)"/>
+<use href="#heart" fill="#ed302d" stroke="white" stroke-width="6" transform="translate(28 246) rotate(-18 50 45) scale(.86)"/>
+<use href="#glint" transform="translate(159 53) scale(.79)" fill="#ffe36c" stroke="#101d3d" stroke-width="3"/>
+<use href="#glint" transform="translate(415 274) scale(.75)" fill="#101d3d"/>
+</svg>
+<div class="brand">wishwish<img src="../../frontend/public/stickers/wink.svg"></div>
+<div class="pen">Все желания в одном месте</div>
+<svg width="640" height="360"><path d="M214 277Q304 261 395 263" fill="none" stroke="#ed302d" stroke-width="3" stroke-linecap="round"/></svg>
+</section>
+<section id="two" class="grid">
+<div class="brand">wishwish<img src="../../frontend/public/stickers/wink.svg"></div>
+<h1>О чём ты<br><span>мечтаешь?</span></h1>
+<svg width="640" height="360"><path d="M182 260C198 320 319 317 359 244M331 251L360 242L361 272" stroke="#ed302d" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<use href="#glint" transform="translate(307 60) scale(.8)" fill="#ed302d"/>
+</svg>
+<div class="paper" style="transform:rotate(-10deg);background:#fff9ed;left:374px;"></div>
+<div class="paper"><div><img class="sticker" src="gift.svg"></div><span class="pen" style="display:block;text-align:center;font-size:26px">В мой вишлист!</span></div>
+</section>
+<section id="three">
+<div class="brand">wishwish<img src="../../frontend/public/stickers/wink.svg"></div>
+<h1>Выбирай<br>подарки<br><em>без догадок</em></h1>
+<svg width="640" height="360"><use href="#glint" fill="#fff9ed" x="540" y="55"/><use href="#glint" transform="translate(320 255) scale(.68)" fill="#c9dfff"/><use href="#glint" transform="translate(352 54) scale(.49)" fill="#fff9ed"/></svg>
+<img src="../../frontend/public/stickers/sun.svg" style="width:223px;left:313px;top:46px;transform:rotate(-6deg)">
+<img src="../../frontend/public/stickers/pinky.svg" style="width:199px;left:426px;top:145px;transform:rotate(24deg);filter:drop-shadow(-4px -3px 0 #101d3d)">
+<svg width="640" height="360"><use href="#heart" fill="#ed302d" stroke="#101d3d" stroke-width="7" transform="translate(354 219) rotate(-13 52 43) scale(.93)"/></svg>
+</section>
+</html>

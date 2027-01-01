@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 512 512"><rect width="512" height="512" fill="#101d3d"/><g transform="translate(256 257) scale(1.53) translate(-160 -117)"><defs>
+        <pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse">
+          <rect width="18" height="18" fill="#d5e5ff" />
+          <path d="M18 0H0V18" fill="none" stroke="#aac7f1" />
+        </pattern>
+      </defs>
+      <g transform="rotate(-8 160 120)">
+        <path
+          fill="white"
+          stroke="white"
+          stroke-width="14"
+          stroke-linejoin="round"
+          d="M70 86H115C52 26 132 7 162 67C200 12 266 35 211 86H250V120H239V199H81V120H70Z"
+        />
+        <path fill="url(#grid)" d="M81 108H239V199H81Z" />
+        <path fill="#101d3d" opacity=".14" d="M81 116H239V130L81 121Z" />
+        <path fill="url(#grid)" d="M70 86H250V120H70Z" />
+        <path fill="#ed302d" d="M144 86H176V199H144Z" />
+        <path fill="#ae2226" d="M144 120H176V126L144 124Z" />
+        <path
+          d="M161 84C92 79 90 26 124 43Q146 54 161 84C183 29 240 30 216 61Q201 81 161 84Z"
+          fill="none"
+          stroke="#ed302d"
+          stroke-width="14"
+          stroke-linejoin="round"
+        />
+        <path
+          fill="#ed302d"
+          d="M162 78Q116 76 90 133L108 127L113 145Q123 107 162 88Q197 100 206 151L216 132L232 138Q214 87 162 78Z"
+        />
+        <rect x="144" y="69" width="34" height="22" rx="8" fill="#d22120" />
+      </g>
+      </g><path fill="#ffe67e" transform="translate(97 150) scale(0.8)" d="M0-50Q6-6 46 0Q6 6 0 50Q-6 6-46 0Q-6-6 0-50Z"/><path fill="#fff9ed" transform="translate(429 332) scale(0.6)" d="M0-50Q6-6 46 0Q6 6 0 50Q-6 6-46 0Q-6-6 0-50Z"/><path stroke="#fff9ed" stroke-width="10" stroke-linecap="round" d="M389 125l21-31m-4 55 34-10"/></svg>

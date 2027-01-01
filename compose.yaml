@@ -1,5 +1,12 @@
 name: wishwish
 services:
+  storage:
+    image: dxflrs/garage:v2.1.0
+    restart: unless-stopped
+    ports: ["127.0.0.1:53900:3900"]
+    volumes:
+      - ./secrets/garage.toml:/etc/garage.toml:ro
+      - photos:/var/lib/garage
   db:
     image: postgres:17-alpine
     environment:
@@ -18,3 +25,4 @@ services:
     ports: ["127.0.0.1:1025:1025", "127.0.0.1:8025:8025"]
 volumes:
   pgdata:
+  photos:

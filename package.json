@@ -15,13 +15,14 @@
     "dev": "npm run build && npm start",
     "db:generate": "prisma generate --schema backend/prisma/schema.prisma",
     "db:migrate": "prisma migrate deploy --schema backend/prisma/schema.prisma",
-    "db:up": "docker compose up -d --wait && npm run db:generate && npm run db:migrate",
+    "db:up": "npm run storage:up && docker compose up -d --wait && npm run db:generate && npm run db:migrate",
     "postinstall": "npm run db:generate",
-    "dev:telegram": "npm run build && WISH_DEV_TUNNEL=1 npm start",
+    "dev:telegram": "npm run build && node --env-file-if-exists=.env scripts/telegram.mjs",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "lint": "biome check .",
     "format": "biome check --write .",
-    "check": "npm run lint && npm run typecheck"
+    "check": "npm run lint && npm run typecheck",
+    "storage:up": "node --env-file=.env scripts/storage.mjs"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.12"

@@ -8,17 +8,35 @@ datasource db {
 }
 
 model User {
-  id          String    @id @default(uuid()) @db.Uuid
-  email       String?   @unique
-  telegramId  String?   @unique
-  telegramName String?
-  username    String?
-  photoUrl    String?
-  displayName String?   @db.VarChar(60)
-  bio         String    @default("") @db.VarChar(300)
-  createdAt   DateTime  @default(now())
-  updatedAt   DateTime  @updatedAt
-  sessions    Session[]
+  id            String          @id @default(uuid()) @db.Uuid
+  email         String?         @unique
+  telegramId    String?         @unique
+  telegramName  String?
+  username      String?
+  photoUrl      String?
+  avatar        Bytes?
+  objectKey     String?         @unique
+  requests      FriendRequest[] @relation("sent")
+  invitations   FriendRequest[] @relation("received")
+  following     Follow[]        @relation("follower")
+  followers     Follow[]        @relation("target")
+  notifications Notice[]        @relation("recipient")
+  actions       Notice[]        @relation("actor")
+  birthDay      Int?            @db.SmallInt
+  birthMonth    Int?            @db.SmallInt
+  birthYear     Int?            @db.SmallInt
+  isPublic      Boolean         @default(false)
+  displayName   String?         @db.VarChar(60)
+  bio           String          @default("") @db.VarChar(300)
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+  sessions      Session[]
+  lists         Wishlist[]
+  wishes        Wish[]
+  contacts      Contact[]       @relation("owner")
+  savedBy       Contact[]       @relation("friend")
+  publicId      String          @unique @default(dbgenerated("('WW-'::text || upper(\"left\"(replace((gen_random_uuid())::text, '-'::text, ''::text), 12)))")) @db.VarChar(15)
+  friendCode    String?         @unique @db.Uuid
 }
 
 model Session {
@@ -26,6 +44,7 @@ model Session {
   userId    String   @db.Uuid
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   expiresAt DateTime
+
   @@index([userId])
   @@index([expiresAt])
 }
@@ -36,6 +55,7 @@ model Challenge {
   payload   Json
   attempts  Int      @default(0)
   expiresAt DateTime
+
   @@index([expiresAt])
 }
 
@@ -43,5 +63,106 @@ model Limit {
   key       String   @id
   count     Int      @default(1)
   expiresAt DateTime
+
   @@index([expiresAt])
+}
+
+enum Visibility {
+  PUBLIC
+  LINK
+  FRIENDS
+  PRIVATE
+}
+
+model Contact {
+  id       String     @id @default(uuid()) @db.Uuid
+  owner    User       @relation("owner", fields: [ownerId], references: [id], onDelete: Cascade)
+  ownerId  String     @db.Uuid
+  friend   User       @relation("friend", fields: [friendId], references: [id], onDelete: Cascade)
+  friendId String     @db.Uuid
+  lists    Wishlist[]
+
+  @@unique([ownerId, friendId])
+  @@index([friendId])
+}
+
+model Wishlist {
+  id          String     @id @default(uuid()) @db.Uuid
+  owner       User       @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  ownerId     String     @db.Uuid
+  title       String     @db.VarChar(80)
+  description String     @db.VarChar(500)
+  event       String?    @db.VarChar(10)
+  emoji       String     @db.VarChar(32)
+  color       String
+  photo       Bytes?
+  objectKey   String?    @unique
+  pinned      Boolean    @default(false)
+  visibility  Visibility @default(PRIVATE)
+  shareId     String     @unique @default(uuid()) @db.Uuid
+  contacts    Contact[]
+  wishes      Wish[]
+  createdAt   DateTime   @default(now())
+
+  @@index([ownerId])
+}
+
+model Wish {
+  id        String     @id @default(uuid()) @db.Uuid
+  owner     User       @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  ownerId   String     @db.Uuid
+  title     String     @db.VarChar(100)
+  url       String?
+  photo     Bytes?
+  objectKey String?    @unique
+  lists     Wishlist[]
+  createdAt DateTime   @default(now())
+
+  @@index([ownerId])
+}
+
+model FriendRequest {
+  senderId    String @db.Uuid
+  recipientId String @db.Uuid
+  sender      User   @relation("sent", fields: [senderId], references: [id], onDelete: Cascade)
+  recipient   User   @relation("received", fields: [recipientId], references: [id], onDelete: Cascade)
+
+  @@id([senderId, recipientId])
+  @@index([recipientId])
+}
+
+model Follow {
+  followerId String @db.Uuid
+  targetId   String @db.Uuid
+  follower   User   @relation("follower", fields: [followerId], references: [id], onDelete: Cascade)
+  target     User   @relation("target", fields: [targetId], references: [id], onDelete: Cascade)
+
+  @@id([followerId, targetId])
+  @@index([targetId])
+}
+
+enum EventKind {
+  REQUEST
+  ACCEPT
+  FOLLOW
+}
+
+model Notice {
+  id          String    @id @default(uuid()) @db.Uuid
+  recipientId String    @db.Uuid
+  actorId     String    @db.Uuid
+  actor       User      @relation("actor", fields: [actorId], references: [id], onDelete: Cascade)
+  recipient   User      @relation("recipient", fields: [recipientId], references: [id], onDelete: Cascade)
+  kind        EventKind
+  createdAt   DateTime  @default(now())
+  read        Boolean   @default(false)
+
+  @@index([recipientId, createdAt])
+}
+
+model ObjectCleanup {
+  key String   @id
+  due DateTime @default(now())
+
+  @@index([due])
 }
